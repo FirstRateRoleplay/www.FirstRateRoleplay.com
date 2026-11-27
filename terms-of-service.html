@@ -1,63 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>First Rate Roleplay™</title>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#110b0c">
+    <meta name="description" content="First Rate Roleplay community Terms of Service.">
+    <title>Terms of Service — First Rate Roleplay</title>
+    <link rel="icon" href="images/favicon-redm.png" type="image/png">
     <link rel="stylesheet" href="index.css">
-    <link rel="icon" href="favicon.png" t   ype="image/x-icon">
-    <script src="node_modules/showdown/dist/showdown.min.js"></script>
-    <style>
-        /* Custom CSS styles */
-        .content {
-          color: white; /* Change to the desired text color */;
-          list-style-position: outside;
-          text-align: center;
-        }
-
-        .content img {
-      max-width: 100%;
-      max-height: 200px; /* Adjust the desired height */
-    }
-      </style>
-  <script src="https://cdn.jsdelivr.net/npm/showdown@1.9.1/dist/showdown.min.js"></script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3629809203260686"
-     crossorigin="anonymous"></script>
-</head>
-<body>
-  <hr class="divider">
-  <nav>
-    <ul>
-      <li><a href="https://firstrateroleplay.com">Home</a></li>
-      <li><a href="mailto:contact@FirstRateRoleplay.com">Contact</a></li>
-      <li><a href="https://nav.firstrateroleplay.com/discord">Discord</a></li>
-      <li><a href="https://docs.firstrateroleplay.com">Documentation</a></li>
-      <li><a href="https://firstrate.tebex.io">Donate</a></li>
-      <li><a href="https://firstrateroleplay.com/terms-of-service.html">T.O.S.</a></li>
-    </ul>
-  </nav>
-<hr class="divider">
-    <div class="content" id="markdownContent"></div>
+    <script defer src="https://cdn.jsdelivr.net/npm/showdown@2.1.0/dist/showdown.min.js"></script>
+  </head>
+  <body class="terms-page">
+    <header class="site-header terms-header">
+      <a class="brand" href="index.html" aria-label="First Rate Roleplay home"><img class="brand-mark" src="images/First Rate RedM Rounded.png" alt=""><span class="brand-name">First Rate <em>Roleplay</em></span></a>
+      <nav class="primary-nav terms-nav" aria-label="Main navigation">
+        <a href="lore.html">Northwood</a>
+        <a href="faq.html">FAQ</a>
+        <a href="https://nav.firstrateroleplay.com/discord">Discord</a>
+        <a class="nav-cta" href="index.html">Back to home <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main class="terms-main">
+      <div class="terms-heading">
+        <p class="section-kicker">FIRST RATE ROLEPLAY <span>·</span> COMMUNITY POLICIES</p>
+        <h1>Terms of <em>Service</em>
+        </h1>
+        <p>Previously published terms. These may reference the former FiveM community; the RedM revision is under review.</p>
+      </div>
+      <article class="content" id="markdownContent" aria-live="polite">
+        <p class="terms-loading">Loading the current Terms of Service…</p>
+      </article>
+    </main>
+    <footer class="site-footer terms-footer"><a class="brand footer-brand" href="index.html"><img class="brand-mark" src="images/First Rate RedM Rounded.png" alt=""><span class="brand-name">First Rate <em>Roleplay</em></span></a>
+      <div class="footer-links"><a href="index.html">Home</a><a href="https://nav.firstrateroleplay.com/discord">Discord</a><a href="mailto:contact@FirstRateRoleplay.com">Contact</a>
+      </div><small>© 2019–2026 First Rate Roleplay.</small>
+    </footer>
     <script>
-      function convertMarkdownToHTML(markdown) {
-        // Use a Markdown parser library like Showdown.js (https://github.com/showdownjs/showdown)
-        var converter = new showdown.Converter();
-        return converter.makeHtml(markdown);
-      }
-  
-      // Fetch the Markdown content from the URL
-      fetch('https://raw.githubusercontent.com/FirstRateRoleplay/docs.FirstRateRoleplay.com/main/community/Terms-Of-Service.md')
-        .then(response => response.text())
-        .then(markdown => {
-          // Convert the Markdown content to HTML
-          var html = convertMarkdownToHTML(markdown);
-  
-          // Insert the HTML content into the page
-          document.getElementById('markdownContent').innerHTML = html;
-        })
-        .catch(error => {
-          console.error('Error:', error);
-        });
-    </script>
+    const markdownUrl = 'https://raw.githubusercontent.com/FirstRateRoleplay/docs.FirstRateRoleplay.com/main/community/Terms-Of-Service.md';
+    const content = document.getElementById('markdownContent');
+    fetch(markdownUrl)
+      .then(response => {
+        if (!response.ok) throw new Error('Terms could not be loaded.');
+        return response.text();
+      })
+      .then(markdown => {
+        const converter = new showdown.Converter({tables: true, simplifiedAutoLink: true, openLinksInNewWindow: true});
+        content.innerHTML = converter.makeHtml(markdown);
+      })
+      .catch(() => {
+        content.innerHTML = '<p>The Terms of Service could not be loaded right now. Please try again shortly.</p>';
+      });
+  </script>
   </body>
-  </html>
+</html>
