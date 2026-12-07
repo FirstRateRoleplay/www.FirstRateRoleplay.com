@@ -7,3 +7,19 @@
 @media (max-width: 480px) {
   .home-hero h1 { font-size: clamp(27px, 7.1vw, 34px); }
 }
+
+.download-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); gap: 8%; padding-block: 75px 95px; }
+.download-layout p, .download-layout li { color: #4b4036; }
+.download-layout h2 { margin: 20px 0; }
+.download-layout h3 { margin: 30px 0 12px; }
+.download-box, .download-requirements { border: 1px solid #74624a70; padding: 25px; background: #f2e7d1; }
+.download-box { margin: 30px 0; }
+.download-box .download-status { font-weight: bold; margin: 0 0 15px; }
+.download-box .download-meta { font: 12px/1.6 Arial, sans-serif; overflow-wrap: anywhere; }
+.download-requirements { align-self: start; }
+.download-requirements h3 { margin-top: 15px; }
+.download-requirements ul { padding-left: 20px; }
+.download-requirements li { margin: 10px 0; }
+@media (max-width: 800px) {
+  .download-layout { grid-template-columns: 1fr; gap: 30px; padding-block: 55px; }
+}
