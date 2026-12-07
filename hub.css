@@ -20,6 +20,7 @@
 .download-requirements h3 { margin-top: 15px; }
 .download-requirements ul { padding-left: 20px; }
 .download-requirements li { margin: 10px 0; }
+.download-requirements .keep-together { white-space: nowrap; }
 @media (max-width: 800px) {
   .download-layout { grid-template-columns: 1fr; gap: 30px; padding-block: 55px; }
 }
