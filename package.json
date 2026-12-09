@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "build": "node scripts/build-pulse.js"
+  },
   "dependencies": {
     "showdown": "^2.1.0"
   }
