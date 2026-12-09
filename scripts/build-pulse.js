@@ -15,8 +15,8 @@ function page(title, content, description) {
 <link rel="icon" href="/images/favicon-redm.png"><link rel="stylesheet" href="/hub.css?v=pulse-1"></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="hub-header">
 <a class="hub-brand" href="/"><img src="/images/First Rate RedM Rounded.png" alt="First Rate Roleplay"></a>
-<nav aria-label="Main navigation"><a href="/">Home</a><a href="/lore.html">Northwood</a><a href="/faq.html">FAQ</a><a href="/rules.html">Rules</a><a href="/pulse/" aria-current="page">Community Pulse</a><a href="/download.html">Launcher</a><a class="nav-cta" href="https://nav.firstrateroleplay.com/discord">Join Discord &#8599;</a></nav></header>
-<main id="main">${content}</main><footer class="hub-footer"><div><strong>FIRST RATE ROLEPLAY</strong><p>Western life roleplay in the State of Northwood.</p></div><nav aria-label="Footer navigation"><a href="/">Home</a><a href="/pulse/">Community Pulse</a><a href="/lore.html">Northwood</a><a href="/faq.html">FAQ</a><a href="/rules.html">Rules</a><a href="/download.html">Launcher</a><a href="https://nav.firstrateroleplay.com/discord">Discord</a></nav><small>&copy; ${new Date().getUTCFullYear()} First Rate Roleplay.</small></footer></body></html>`;
+<nav aria-label="Main navigation"><a href="/">Home</a><a href="/lore.html">Northwood</a><a href="/faq.html">FAQ</a><a href="/rules.html">Rules</a><a href="/pulse/" aria-current="page">Pulse</a><a href="/download.html">Launcher</a><a class="nav-cta" href="https://nav.firstrateroleplay.com/discord">Join Discord &#8599;</a></nav></header>
+<main id="main">${content}</main><footer class="hub-footer"><div><strong>FIRST RATE ROLEPLAY</strong><p>Western life roleplay in the State of Northwood.</p></div><nav aria-label="Footer navigation"><a href="/">Home</a><a href="/pulse/">Pulse</a><a href="/lore.html">Northwood</a><a href="/faq.html">FAQ</a><a href="/rules.html">Rules</a><a href="/download.html">Launcher</a><a href="https://nav.firstrateroleplay.com/discord">Discord</a></nav><small>&copy; ${new Date().getUTCFullYear()} First Rate Roleplay.</small></footer></body></html>`;
 }
 
 fs.rmSync(output, { recursive: true, force: true });
@@ -50,3 +50,12 @@ for (const post of posts) {
   fs.writeFileSync(path.join(target, 'index.html'), page(post.title, `<section class="inner-hero"><div class="wrap"><p class="overline">COMMUNITY PULSE / ISSUE ${escape(post.id)} / <time datetime="${escape(post.date)}">${escape(post.date)}</time></p><h1>${escape(post.title)}</h1></div></section><section class="paper"><article class="wrap article pulse-article"><a class="text-link" href="/pulse/">&#8592; All updates</a><div class="pulse-body">${article}</div></article></section>`, post.summary || 'A Community Pulse update from First Rate Roleplay.'));
 }
 console.log(`Built ${posts.length} published Community Pulse post(s).`);
+if (process.argv.includes('--publish-source')) {
+  fs.copyFileSync(path.join(pulseDir, 'index.html'), path.join(source, 'index.html'));
+  for (const post of posts) {
+    const target = path.join(source, post.id);
+    fs.mkdirSync(target, { recursive: true });
+    fs.copyFileSync(path.join(pulseDir, post.id, 'index.html'), path.join(target, 'index.html'));
+  }
+  console.log('Updated source-folder Pulse pages. Commit pulse/index.html and each published issue folder.');
+}

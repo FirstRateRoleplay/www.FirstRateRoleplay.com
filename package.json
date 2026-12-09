@@ -1,6 +1,7 @@
 {
   "scripts": {
-    "build": "node scripts/build-pulse.js"
+    "build": "node scripts/build-pulse.js",
+    "build:pulse-source": "node scripts/build-pulse.js --publish-source"
   },
   "dependencies": {
     "showdown": "^2.1.0"
