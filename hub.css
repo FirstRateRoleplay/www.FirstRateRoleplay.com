@@ -37,3 +37,8 @@
 .pulse-body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 .pulse-body th, .pulse-body td { border: 1px solid #74624a70; padding: 8px 12px; }
 .pulse-body blockquote { border-left: 3px solid #8f2023; margin: 24px 0; padding-left: 20px; }
+.inner-hero.pulse-post-hero h1 {
+  font-size: clamp(32px, 3.8vw, 56px);
+  line-height: 1.15;
+  text-wrap: balance;
+}

@@ -8,11 +8,15 @@ const output = path.join(root, '_site');
 const converter = new showdown.Converter({ tables: true, strikethrough: true });
 const escape = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+function displayTitle(title) {
+  return escape(title).replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})\b/g, '$1&nbsp;$2');
+}
+
 function page(title, content, description) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${escape(description)}"><title>${escape(title)} | First Rate Roleplay</title>
-<link rel="icon" href="/images/favicon-redm.png"><link rel="stylesheet" href="/hub.css?v=pulse-1"></head>
+<link rel="icon" href="/images/favicon-redm.png"><link rel="stylesheet" href="/hub.css?v=pulse-2"></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="hub-header">
 <a class="hub-brand" href="/"><img src="/images/First Rate RedM Rounded.png" alt="First Rate Roleplay"></a>
 <nav aria-label="Main navigation"><a href="/">Home</a><a href="/lore.html">Northwood</a><a href="/faq.html">FAQ</a><a href="/rules.html">Rules</a><a href="/pulse/" aria-current="page">Pulse</a><a href="/download.html">Launcher</a><a class="nav-cta" href="https://nav.firstrateroleplay.com/discord">Join Discord &#8599;</a></nav></header>
@@ -41,13 +45,13 @@ const posts = fs.readdirSync(source).filter((name) => /^\d{3}\.md$/.test(name)).
 
 const pulseDir = path.join(output, 'pulse');
 fs.mkdirSync(pulseDir, { recursive: true });
-const items = posts.map((p) => `<article class="pulse-card"><p class="overline red">ISSUE ${escape(p.id)} &nbsp; / &nbsp; <time datetime="${escape(p.date)}">${escape(p.date)}</time></p><h2><a href="/pulse/${escape(p.id)}/">${escape(p.title)}</a></h2>${p.summary ? `<p>${escape(p.summary)}</p>` : ''}<a class="text-link" href="/pulse/${escape(p.id)}/">Read update &#8594;</a></article>`).join('\n');
+const items = posts.map((p) => `<article class="pulse-card"><p class="overline red">ISSUE ${escape(p.id)} &nbsp; / &nbsp; <time datetime="${escape(p.date)}">${escape(p.date)}</time></p><h2><a href="/pulse/${escape(p.id)}/">${displayTitle(p.title)}</a></h2>${p.summary ? `<p>${escape(p.summary)}</p>` : ''}<a class="text-link" href="/pulse/${escape(p.id)}/">Read update &#8594;</a></article>`).join('\n');
 fs.writeFileSync(path.join(pulseDir, 'index.html'), page('Community Pulse', `<section class="inner-hero"><div class="wrap"><p class="overline">NEWS FROM FIRST RATE ROLEPLAY</p><h1>Community Pulse</h1><p>News, announcements, and updates from across our community.</p></div></section><section class="paper"><div class="wrap pulse-list">${items || '<p>No Community Pulse updates have been published yet. Check back soon.</p>'}</div></section>`, 'News and updates from First Rate Roleplay.'));
 for (const post of posts) {
   const target = path.join(pulseDir, post.id);
   fs.mkdirSync(target, { recursive: true });
   const article = converter.makeHtml(post.body);
-  fs.writeFileSync(path.join(target, 'index.html'), page(post.title, `<section class="inner-hero"><div class="wrap"><p class="overline">COMMUNITY PULSE / ISSUE ${escape(post.id)} / <time datetime="${escape(post.date)}">${escape(post.date)}</time></p><h1>${escape(post.title)}</h1></div></section><section class="paper"><article class="wrap article pulse-article"><a class="text-link" href="/pulse/">&#8592; All updates</a><div class="pulse-body">${article}</div></article></section>`, post.summary || 'A Community Pulse update from First Rate Roleplay.'));
+  fs.writeFileSync(path.join(target, 'index.html'), page(post.title, `<section class="inner-hero pulse-post-hero"><div class="wrap"><p class="overline">COMMUNITY PULSE / ISSUE ${escape(post.id)} / <time datetime="${escape(post.date)}">${escape(post.date)}</time></p><h1>${displayTitle(post.title)}</h1></div></section><section class="paper"><article class="wrap article pulse-article"><a class="text-link" href="/pulse/">&#8592; All updates</a><div class="pulse-body">${article}</div></article></section>`, post.summary || 'A Community Pulse update from First Rate Roleplay.'));
 }
 console.log(`Built ${posts.length} published Community Pulse post(s).`);
 if (process.argv.includes('--publish-source')) {
